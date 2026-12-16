@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>租屋大作戰：華語填空闖關競賽 | Trận đấu điền từ tiếng Hoa</title>
+    <title>租屋大作戰：華語填空闖關競賽 | Trò chơi điền từ tiếng Hoa</title>
     <!-- 引入 Google Fonts: Noto Sans TC (繁體中文)、Mulish (越南文/拼音) 與 Press Start 2P (復古像素標題字體) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -211,19 +211,43 @@
             box-shadow: inset 0 2px 0 #94A3B8, 0 1px 0 #1E293B;
         }
 
-        /* 白色像素選項卡片按鈕 */
-        .btn-option {
-            background-color: #FFFDF7;
+        /* 4 màu sắc riêng biệt cho 4 thẻ đáp án A, B, C, D (Pixel 3D nổi khối) */
+        .btn-opt-a {
+            background-color: #2563EB; /* Xanh Cobalt */
+            color: #FFFFFF;
+            border: 3px solid #1E1B18;
+            box-shadow: inset 0 4px 0 #93C5FD, 0 6px 0 #1E3A8A, 0 8px 14px rgba(0, 0, 0, 0.3);
+        }
+        .btn-opt-a:active:not(:disabled) { box-shadow: 0 1px 0 #1E3A8A; }
+
+        .btn-opt-b {
+            background-color: #F97316; /* Cam San Hô */
+            color: #FFFFFF;
+            border: 3px solid #1E1B18;
+            box-shadow: inset 0 4px 0 #FED7AA, 0 6px 0 #9A3412, 0 8px 14px rgba(0, 0, 0, 0.3);
+        }
+        .btn-opt-b:active:not(:disabled) { box-shadow: 0 1px 0 #9A3412; }
+
+        .btn-opt-c {
+            background-color: #FACC15; /* Vàng Pixel rực rỡ */
             color: #1E1B18;
             border: 3px solid #1E1B18;
-            box-shadow: inset 0 3px 0 #FFFFFF, 0 5px 0 #78716C, 0 7px 12px rgba(0, 0, 0, 0.25);
+            box-shadow: inset 0 4px 0 #FEF9C3, 0 6px 0 #854D0E, 0 8px 14px rgba(0, 0, 0, 0.3);
         }
-        .btn-option:hover:not(:disabled) {
-            background-color: #FEF9C3;
-            border-color: #1E1B18;
+        .btn-opt-c:active:not(:disabled) { box-shadow: 0 1px 0 #854D0E; }
+
+        .btn-opt-d {
+            background-color: #8B5CF6; /* Tím Hoàng Gia */
+            color: #FFFFFF;
+            border: 3px solid #1E1B18;
+            box-shadow: inset 0 4px 0 #DDD6FE, 0 6px 0 #4C1D95, 0 8px 14px rgba(0, 0, 0, 0.3);
         }
-        .btn-option:active:not(:disabled) {
-            box-shadow: 0 1px 0 #78716C;
+        .btn-opt-d:active:not(:disabled) { box-shadow: 0 1px 0 #4C1D95; }
+
+        /* Hiệu ứng làm mờ các đáp án không liên quan sau khi chọn */
+        .btn-dimmed {
+            opacity: 0.45 !important;
+            filter: grayscale(40%);
         }
 
         /* 答對狀態 */
@@ -231,7 +255,9 @@
             background-color: #16A34A !important;
             color: #FFFFFF !important;
             border-color: #1E1B18 !important;
-            box-shadow: inset 0 3px 0 #86EFAC, 0 5px 0 #14532D !important;
+            box-shadow: inset 0 4px 0 #86EFAC, 0 6px 0 #14532D !important;
+            opacity: 1 !important;
+            filter: none !important;
         }
 
         /* 答錯狀態 */
@@ -239,7 +265,9 @@
             background-color: #DC2626 !important;
             color: #FFFFFF !important;
             border-color: #1E1B18 !important;
-            box-shadow: inset 0 3px 0 #FCA5A5, 0 5px 0 #7F1D1D !important;
+            box-shadow: inset 0 4px 0 #FCA5A5, 0 6px 0 #7F1D1D !important;
+            opacity: 1 !important;
+            filter: none !important;
         }
 
         /* 底部像素草地與泥土裝飾條 */
@@ -635,14 +663,14 @@
                         </span>
                     </div>
 
-                    <!-- 拼音 + 繁體中文題目句 -->
+                    <!-- 拼音 + 繁體中文題目句 (Chữ Hán ở trên, Pinyin ở dưới) -->
                     <div class="my-2 sm:my-3">
-                        <p id="q-pinyin" class="font-vi text-xs sm:text-base text-slate-600 font-bold tracking-wide mb-1.5 leading-relaxed">
-                            <!-- 動態填入拼音 -->
-                        </p>
-                        <h2 id="q-sentence" class="text-xl sm:text-3xl font-black text-slate-950 leading-snug tracking-wide">
+                        <h2 id="q-sentence" class="text-xl sm:text-3xl font-black text-slate-950 leading-snug tracking-wide mb-2">
                             <!-- 動態填入題目 -->
                         </h2>
+                        <p id="q-pinyin" class="font-vi text-xs sm:text-base text-slate-600 font-bold tracking-wide leading-relaxed">
+                            <!-- 動態填入拼音 -->
+                        </p>
                     </div>
                 </div>
 
@@ -739,12 +767,23 @@
                         <span>⚙️ 重新設定隊伍與關卡</span>
                     </button>
                 </div>
+
+                <!-- Dòng bản quyền trang trọng ở cuối bảng xếp hạng -->
+                <div class="mt-4 pt-3 border-t-2 border-dashed border-amber-300 text-center">
+                    <span class="font-pixel text-[10px] sm:text-xs text-[#8B3A0E] tracking-wide">
+                        GAME BY XINYULAOSHI • AI ASSISTED
+                    </span>
+                </div>
             </div>
         </div>
     </main>
 
-    <!-- 底部像素草地與泥土地板條 (仿參考圖片最底部的綠草泥土層) -->
-    <footer class="pixel-ground-bar shrink-0 z-20" aria-hidden="true"></footer>
+    <!-- 底部像素草地與泥土地板條 (仿參考圖片最底部的綠草泥土層 + 像素版權標記) -->
+    <footer class="pixel-ground-bar shrink-0 z-20 flex items-center justify-center px-3">
+        <span class="font-pixel text-[8px] sm:text-[10px] text-amber-100/95 tracking-wider drop-shadow-[0_1px_0_#1E1B18]">
+            GAME BY XINYULAOSHI • AI ASSISTED
+        </span>
+    </footer>
 
     <!-- ==========================================
          彈出視窗：語法與生詞重點複習 (Grammar & Vocab Modal)
@@ -1035,6 +1074,64 @@
         // ==========================================
         // 遊戲狀態變數 (Game State)
         // ==========================================
+        // Bảng tra cứu Pinyin cho các từ vựng trong 4 đáp án (hỗ trợ học sinh mới học)
+        const OPTION_PINYIN_MAP = {
+            '房租': 'fángzū',
+            '押金': 'yājīn',
+            '便利商店': 'biànlì shāngdiàn',
+            '房東': 'fángdōng',
+            '電費': 'diànfèi',
+            '費用': 'fèiyòng',
+            '公寓': 'gōngyù',
+            '包括': 'bāokuò',
+            '出租': 'chūzū',
+            '簽約': 'qiānyuē',
+            '剩': 'shèng',
+            '看起來': 'kàn qǐlái',
+            '聽起來': 'tīng qǐlái',
+            '出來': 'chūlái',
+            '過來': 'guòlái',
+            '過去': 'guòqù',
+            '替': 'tì',
+            '陪': 'péi',
+            '租': 'zū',
+            '搬': 'bān',
+            '裝': 'zhuāng',
+            '下去': 'xiàqù',
+            '下來': 'xiàlái',
+            '上來': 'shànglái',
+            '進去': 'jìnqù',
+            '進來': 'jìnlái',
+            '出去': 'chūqù',
+            '回去': 'huíqù',
+            '起來': 'qǐlái',
+            '不進去': 'bú jìnqù',
+            '不進來': 'bú jìnlái',
+            '不出來': 'bù chūlái',
+            '不出去': 'bù chūqù',
+            '上去': 'shàngqù',
+            '搬進去': 'bān jìnqù',
+            '搬出來': 'bān chūlái',
+            '走進去': 'zǒu jìnqù',
+            '跑出來': 'pǎo chūlái',
+            '拿出來': 'ná chūlái',
+            '拿進去': 'ná jìnqù',
+            '搬上去': 'bān shàngqù',
+            '走出來': 'zǒu chūlái',
+            '不上去': 'bú shàngqù',
+            '不上來': 'bú shànglái',
+            '不下去': 'bú xiàqù',
+            '不進來': 'bú jìnlái',
+            '買回來': 'mǎi huílái',
+            '買回去': 'mǎi huíqù',
+            '走回來': 'zǒu huílái',
+            '跑過去': 'pǎo guòqù',
+            '搬上來': 'bān shànglái',
+            '搬下去': 'bān xiàqù',
+            '走上來': 'zǒu shànglái',
+            '拿下去': 'ná xiàqù'
+        };
+
         let teams = []; // [{ id: 0, name: '第 1 組', score: 0 }]
         let activeTeamIndex = 0;
         let filteredQuestions = [];
@@ -1293,14 +1390,32 @@
             optionsGrid.innerHTML = '';
 
             const letters = ['A', 'B', 'C', 'D'];
+            const optColorClasses = ['btn-opt-a', 'btn-opt-b', 'btn-opt-c', 'btn-opt-d'];
+
             shuffledOptions.forEach((opt, idx) => {
                 const btn = document.createElement('button');
-                btn.className = 'btn-pixel btn-option p-3 sm:p-4 flex flex-col items-center justify-center text-center min-h-[72px] sm:min-h-[96px]';
+                btn.className = `btn-pixel ${optColorClasses[idx]} p-3 sm:p-4 flex flex-col items-center justify-center text-center min-h-[110px] sm:min-h-[140px] leading-none`;
                 btn.dataset.value = opt;
                 btn.onclick = () => handleOptionSelect(btn, opt);
+
+                // Phóng to cỡ chữ gấp 4 lần (tự động điều chỉnh nhẹ nếu từ có 4 chữ như 便利商店 để không tràn khung)
+                const wordSizeClass = opt.length >= 4
+                    ? 'text-3xl sm:text-4xl lg:text-5xl'
+                    : opt.length === 3
+                    ? 'text-4xl sm:text-5xl lg:text-6xl'
+                    : 'text-5xl sm:text-6xl lg:text-7xl';
+
+                const badgeColorClass = idx === 2
+                    ? 'bg-[#1E1B18] text-amber-300'
+                    : 'bg-black/30 text-white border border-white/40';
+
+                const optPinyin = OPTION_PINYIN_MAP[opt] || '';
+                const pinyinColorClass = idx === 2 ? 'text-slate-900/75' : 'text-white/75';
+
                 btn.innerHTML = `
-                    <span class="text-xs font-pixel text-[#8B3A0E] mb-1">${letters[idx]}</span>
-                    <span class="text-lg sm:text-2xl font-black tracking-wide">${opt}</span>
+                    <span class="font-pixel text-xs sm:text-sm px-2.5 py-1 rounded-md mb-1.5 ${badgeColorClass}">${letters[idx]}</span>
+                    <span class="${wordSizeClass} font-black tracking-wider drop-shadow-[0_2px_0_rgba(0,0,0,0.25)]">${opt}</span>
+                    ${optPinyin ? `<span class="font-vi text-xs sm:text-sm font-bold tracking-wide mt-1.5 ${pinyinColorClass}">${optPinyin}</span>` : ''}
                 `;
                 optionsGrid.appendChild(btn);
             });
@@ -1327,6 +1442,8 @@
                     btn.classList.add('btn-correct');
                 } else if (btn === selectedBtn && !isCorrect) {
                     btn.classList.add('btn-wrong');
+                } else {
+                    btn.classList.add('btn-dimmed');
                 }
             });
 
@@ -1364,6 +1481,8 @@
                 btn.disabled = true;
                 if (btn.dataset.value === q.answer) {
                     btn.classList.add('btn-correct');
+                } else {
+                    btn.classList.add('btn-dimmed');
                 }
             });
 
