@@ -15,41 +15,35 @@
             theme: {
                 extend: {
                     colors: {
-                        // 復古像素 RPG 主色系 (根據參考圖片提取)
-                        skyTop: '#00FFFF',      // 亮青色天空
-                        skyMid: '#0088FF',      // 寶藍漸層
-                        skyDeep: '#0033CC',     // 深海藍底部
+                        skyTop: '#00FFFF',
+                        skyMid: '#0088FF',
+                        skyDeep: '#0033CC',
                         wood: {
                             light: '#B45309',
-                            DEFAULT: '#8B3A0E', // 圖片中 START 按鈕的紅褐色木紋
+                            DEFAULT: '#8B3A0E',
                             dark: '#5C2205',
                         },
                         grass: {
                             light: '#4ADE80',
-                            DEFAULT: '#16A34A', // 像素草地綠
+                            DEFAULT: '#16A34A',
                             dark: '#14532D',
                         },
                         dirt: {
-                            DEFAULT: '#78350F', // 像素泥土棕
+                            DEFAULT: '#78350F',
                             dark: '#451A03',
-                        },
-                        sunset: {
-                            pink: '#FF8FA3',    // 晚霞粉紅雲朵
-                            orange: '#FB923C',  // 晚霞橘黃雲朵
-                            purple: '#7E22CE',  // 雲影紫
                         },
                         cobalt: {
                             50: '#EFF6FF',
                             100: '#DBEAFE',
                             500: '#2563EB',
-                            600: '#1D4ED8',     // 結構一：像素皇家藍
+                            600: '#1D4ED8',
                             700: '#1E40AF',
                             800: '#1E3A8A',
                         },
                         coral: {
                             50: '#FFF7ED',
                             100: '#FFEDD5',
-                            500: '#EA580C',     // 結構二：像素夕陽橘紅
+                            500: '#EA580C',
                             600: '#C2410C',
                             700: '#9A3412',
                         }
@@ -64,7 +58,6 @@
         }
     </script>
     <style>
-        /* 全局像素藝術風格設定 */
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
@@ -72,7 +65,6 @@
         }
 
         body {
-            /* 仿參考圖：亮青色到深藍色的像素天空漸層 + 網點紋理 (Dithering effect) */
             background-color: #0066EE;
             background-image: 
                 radial-gradient(rgba(255, 255, 255, 0.16) 1.5px, transparent 1.5px),
@@ -88,19 +80,10 @@
             padding: 0;
         }
 
-        .font-vi {
-            font-family: 'Mulish', sans-serif;
-        }
+        .font-vi { font-family: 'Mulish', sans-serif; }
+        .font-tc { font-family: 'Noto Sans TC', sans-serif; }
+        .font-pixel { font-family: 'Press Start 2P', monospace; }
 
-        .font-tc {
-            font-family: 'Noto Sans TC', sans-serif;
-        }
-
-        .font-pixel {
-            font-family: 'Press Start 2P', monospace;
-        }
-
-        /* 像素標題外框描邊特效 (仿圖片中的白色粗字體配紅棕描邊) */
         .pixel-hero-title {
             color: #FFFFFF;
             text-shadow: 
@@ -111,7 +94,6 @@
                  0px  5px 0 #451A03;
         }
 
-        /* 像素風格對話框面板 (Pixel RPG Dialog Box) */
         .pixel-box {
             background-color: #FFFDF7;
             border: 4px solid #1E1B18;
@@ -132,7 +114,6 @@
             border-radius: 12px;
         }
 
-        /* 像素 3D 立體按鈕 (Nút bấm nổi Pixel Art viền đen đậm) */
         .btn-pixel {
             border: 3px solid #1E1B18;
             border-radius: 10px;
@@ -140,80 +121,55 @@
             position: relative;
             top: 0;
         }
-        .btn-pixel:hover:not(:disabled) {
-            filter: brightness(1.06);
-        }
-        .btn-pixel:active:not(:disabled) {
-            transform: translateY(4px);
-        }
-        .btn-pixel:disabled {
-            opacity: 0.65;
-            cursor: not-allowed;
-        }
+        .btn-pixel:hover:not(:disabled) { filter: brightness(1.06); }
+        .btn-pixel:active:not(:disabled) { transform: translateY(4px); }
+        .btn-pixel:disabled { opacity: 0.65; cursor: not-allowed; }
 
-        /* 圖片中 START 按鈕的紅褐色木質按鈕 */
         .btn-wood {
             background-color: #8B3A0E;
             color: #FFFFFF;
             box-shadow: inset 0 3px 0 #B45309, 0 5px 0 #451A03, 0 8px 14px rgba(0, 0, 0, 0.35);
         }
-        .btn-wood:active:not(:disabled) {
-            box-shadow: inset 0 2px 0 #B45309, 0 1px 0 #451A03;
-        }
+        .btn-wood:active:not(:disabled) { box-shadow: inset 0 2px 0 #B45309, 0 1px 0 #451A03; }
 
-        /* 像素皇家藍按鈕 (結構一) */
         .btn-cobalt {
             background-color: #1D4ED8;
             color: #FFFFFF;
             box-shadow: inset 0 3px 0 #60A5FA, 0 5px 0 #1E3A8A, 0 7px 12px rgba(0, 0, 0, 0.3);
         }
-        .btn-cobalt:active:not(:disabled) {
-            box-shadow: inset 0 2px 0 #60A5FA, 0 1px 0 #1E3A8A;
-        }
+        .btn-cobalt:active:not(:disabled) { box-shadow: inset 0 2px 0 #60A5FA, 0 1px 0 #1E3A8A; }
 
-        /* 像素夕陽橘按鈕 (結構二) */
         .btn-coral {
             background-color: #EA580C;
             color: #FFFFFF;
             box-shadow: inset 0 3px 0 #FDBA74, 0 5px 0 #7C2D12, 0 7px 12px rgba(0, 0, 0, 0.3);
         }
-        .btn-coral:active:not(:disabled) {
-            box-shadow: inset 0 2px 0 #FDBA74, 0 1px 0 #7C2D12;
-        }
+        .btn-coral:active:not(:disabled) { box-shadow: inset 0 2px 0 #FDBA74, 0 1px 0 #7C2D12; }
 
-        /* 像素草地綠按鈕 */
         .btn-emerald {
             background-color: #16A34A;
             color: #FFFFFF;
             box-shadow: inset 0 3px 0 #86EFAC, 0 5px 0 #14532D, 0 7px 12px rgba(0, 0, 0, 0.3);
         }
-        .btn-emerald:active:not(:disabled) {
-            box-shadow: inset 0 2px 0 #86EFAC, 0 1px 0 #14532D;
-        }
+        .btn-emerald:active:not(:disabled) { box-shadow: inset 0 2px 0 #86EFAC, 0 1px 0 #14532D; }
 
-        /* 像素金黃按鈕 */
         .btn-gold {
             background-color: #FACC15;
             color: #1E1B18;
             box-shadow: inset 0 3px 0 #FEF08A, 0 4px 0 #854D0E;
         }
-        .btn-gold:active:not(:disabled) {
-            box-shadow: inset 0 2px 0 #FEF08A, 0 1px 0 #854D0E;
-        }
+        .btn-gold:active:not(:disabled) { box-shadow: inset 0 2px 0 #FEF08A, 0 1px 0 #854D0E; }
 
-        /* 像素石板灰按鈕 */
         .btn-slate {
             background-color: #475569;
             color: #FFFFFF;
             box-shadow: inset 0 3px 0 #94A3B8, 0 4px 0 #1E293B;
         }
-        .btn-slate:active:not(:disabled) {
-            box-shadow: inset 0 2px 0 #94A3B8, 0 1px 0 #1E293B;
-        }
+        .btn-slate:active:not(:disabled) { box-shadow: inset 0 2px 0 #94A3B8, 0 1px 0 #1E293B; }
 
-        /* 4 màu sắc riêng biệt cho 4 thẻ đáp án A, B, C, D (Pixel 3D nổi khối) */
+        /* 4 màu sắc riêng biệt cho 4 thẻ đáp án A, B, C, D */
         .btn-opt-a {
-            background-color: #2563EB; /* Xanh Cobalt */
+            background-color: #2563EB;
             color: #FFFFFF;
             border: 3px solid #1E1B18;
             box-shadow: inset 0 4px 0 #93C5FD, 0 6px 0 #1E3A8A, 0 8px 14px rgba(0, 0, 0, 0.3);
@@ -221,7 +177,7 @@
         .btn-opt-a:active:not(:disabled) { box-shadow: 0 1px 0 #1E3A8A; }
 
         .btn-opt-b {
-            background-color: #F97316; /* Cam San Hô */
+            background-color: #F97316;
             color: #FFFFFF;
             border: 3px solid #1E1B18;
             box-shadow: inset 0 4px 0 #FED7AA, 0 6px 0 #9A3412, 0 8px 14px rgba(0, 0, 0, 0.3);
@@ -229,7 +185,7 @@
         .btn-opt-b:active:not(:disabled) { box-shadow: 0 1px 0 #9A3412; }
 
         .btn-opt-c {
-            background-color: #FACC15; /* Vàng Pixel rực rỡ */
+            background-color: #FACC15;
             color: #1E1B18;
             border: 3px solid #1E1B18;
             box-shadow: inset 0 4px 0 #FEF9C3, 0 6px 0 #854D0E, 0 8px 14px rgba(0, 0, 0, 0.3);
@@ -237,20 +193,18 @@
         .btn-opt-c:active:not(:disabled) { box-shadow: 0 1px 0 #854D0E; }
 
         .btn-opt-d {
-            background-color: #8B5CF6; /* Tím Hoàng Gia */
+            background-color: #8B5CF6;
             color: #FFFFFF;
             border: 3px solid #1E1B18;
             box-shadow: inset 0 4px 0 #DDD6FE, 0 6px 0 #4C1D95, 0 8px 14px rgba(0, 0, 0, 0.3);
         }
         .btn-opt-d:active:not(:disabled) { box-shadow: 0 1px 0 #4C1D95; }
 
-        /* Hiệu ứng làm mờ các đáp án không liên quan sau khi chọn */
         .btn-dimmed {
             opacity: 0.45 !important;
             filter: grayscale(40%);
         }
 
-        /* 答對狀態 */
         .btn-correct {
             background-color: #16A34A !important;
             color: #FFFFFF !important;
@@ -260,7 +214,6 @@
             filter: none !important;
         }
 
-        /* 答錯狀態 */
         .btn-wrong {
             background-color: #DC2626 !important;
             color: #FFFFFF !important;
@@ -270,9 +223,8 @@
             filter: none !important;
         }
 
-        /* 底部像素草地與泥土裝飾條 */
         .pixel-ground-bar {
-            height: 22px;
+            height: 24px;
             width: 100%;
             background: linear-gradient(180deg, 
                 #22C55E 0%, #22C55E 32%, 
@@ -283,35 +235,24 @@
             box-shadow: 0 -2px 10px rgba(0,0,0,0.2);
         }
 
-        /* 雲朵漂浮動畫 */
         @keyframes floatCloud {
             0%, 100% { transform: translateX(0px); }
             50% { transform: translateX(14px); }
         }
-        .cloud-float-slow {
-            animation: floatCloud 7s ease-in-out infinite;
-        }
-        .cloud-float-fast {
-            animation: floatCloud 5s ease-in-out infinite reverse;
-        }
+        .cloud-float-slow { animation: floatCloud 7s ease-in-out infinite; }
+        .cloud-float-fast { animation: floatCloud 5s ease-in-out infinite reverse; }
 
-        /* 角色輕微彈跳動畫 */
         @keyframes heroIdle {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(-4px); }
         }
-        .pixel-char-bounce {
-            animation: heroIdle 1.4s steps(2, end) infinite;
-        }
+        .pixel-char-bounce { animation: heroIdle 1.4s steps(2, end) infinite; }
 
-        /* 動畫效果 */
         @keyframes popIn {
             0% { transform: scale(0.92); opacity: 0; }
             100% { transform: scale(1); opacity: 1; }
         }
-        .animate-pop {
-            animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
+        .animate-pop { animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
         @keyframes pulseTimer {
             0%, 100% { transform: scale(1); }
@@ -322,24 +263,18 @@
             color: #DC2626 !important;
         }
 
-        /* 手機橫向提示遮罩：僅在螢幕寬度小於 640px 且為直立模式時出現 */
-        #portrait-warning {
-            display: none;
-        }
+        #portrait-warning { display: none; }
         @media screen and (max-width: 640px) and (orientation: portrait) {
-            #portrait-warning {
-                display: flex;
-            }
+            #portrait-warning { display: flex; }
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between select-none relative">
 
     <!-- ==========================================
-         像素 RPG 背景裝飾層（雲朵、月亮、城堡石塔、像素角色）
+         像素 RPG 背景裝飾層
          ========================================== -->
     <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
-        <!-- 黃色像素滿月 -->
         <svg class="absolute top-12 left-1/2 -translate-x-1/2 w-16 h-16 sm:w-20 sm:h-20 opacity-95" viewBox="0 0 16 16" shape-rendering="crispEdges">
             <rect x="5" y="1" width="6" height="14" fill="#FEF08A"/>
             <rect x="3" y="2" width="10" height="12" fill="#FEF08A"/>
@@ -350,7 +285,6 @@
             <rect x="5" y="10" width="2" height="2" fill="#FACC15"/>
         </svg>
 
-        <!-- 左上晚霞粉橘像素雲 -->
         <svg class="cloud-float-slow absolute top-14 left-4 sm:left-16 w-28 sm:w-40 opacity-95" viewBox="0 0 24 10" shape-rendering="crispEdges">
             <rect x="7" y="1" width="5" height="2" fill="#FDBA74"/>
             <rect x="5" y="3" width="11" height="2" fill="#FF8FA3"/>
@@ -358,7 +292,6 @@
             <rect x="1" y="7" width="22" height="2" fill="#7E22CE"/>
         </svg>
 
-        <!-- 右上晚霞粉橘像素雲 -->
         <svg class="cloud-float-fast absolute top-16 right-4 sm:right-16 w-32 sm:w-44 opacity-95" viewBox="0 0 26 11" shape-rendering="crispEdges">
             <rect x="11" y="1" width="6" height="2" fill="#FDE047"/>
             <rect x="8" y="3" width="12" height="2" fill="#FB923C"/>
@@ -366,30 +299,23 @@
             <rect x="1" y="7" width="24" height="2" fill="#6B21A8"/>
         </svg>
 
-        <!-- 左下石造城堡高塔 (仿參考圖左側高塔) -->
-        <svg class="hidden md:block absolute bottom-5 left-2 w-24 h-64 opacity-90" viewBox="0 0 16 40" shape-rendering="crispEdges">
-            <!-- 城垛 -->
+        <svg class="hidden md:block absolute bottom-6 left-2 w-24 h-64 opacity-90" viewBox="0 0 16 40" shape-rendering="crispEdges">
             <rect x="1" y="0" width="3" height="3" fill="#CBD5E1"/>
             <rect x="6" y="0" width="4" height="3" fill="#CBD5E1"/>
             <rect x="12" y="0" width="3" height="3" fill="#CBD5E1"/>
             <rect x="1" y="3" width="14" height="4" fill="#94A3B8"/>
             <rect x="2" y="7" width="12" height="33" fill="#CBD5E1"/>
             <rect x="11" y="7" width="3" height="33" fill="#64748B"/>
-            <!-- 塔窗 -->
             <rect x="6" y="12" width="4" height="6" fill="#1E293B"/>
             <rect x="6" y="25" width="4" height="7" fill="#1E293B"/>
-            <!-- 磚塊紋理 -->
             <rect x="3" y="10" width="2" height="1" fill="#94A3B8"/>
             <rect x="8" y="20" width="3" height="1" fill="#94A3B8"/>
             <rect x="4" y="34" width="2" height="1" fill="#94A3B8"/>
         </svg>
 
-        <!-- 右下草叢與紅白像素小蘑菇 -->
-        <svg class="hidden sm:block absolute bottom-5 right-4 w-24 h-16 opacity-95" viewBox="0 0 20 12" shape-rendering="crispEdges">
-            <!-- 綠草叢 -->
+        <svg class="hidden sm:block absolute bottom-6 right-4 w-24 h-16 opacity-95" viewBox="0 0 20 12" shape-rendering="crispEdges">
             <rect x="2" y="7" width="10" height="5" fill="#15803D"/>
             <rect x="4" y="5" width="6" height="3" fill="#22C55E"/>
-            <!-- 紅蘑菇 -->
             <rect x="14" y="5" width="4" height="3" fill="#EF4444"/>
             <rect x="13" y="6" width="6" height="2" fill="#DC2626"/>
             <rect x="15" y="6" width="1" height="1" fill="#FFFFFF"/>
@@ -398,7 +324,7 @@
         </svg>
     </div>
 
-    <!-- 手機直立方向提示畫面 (Khuyến khích xoay ngang điện thoại) -->
+    <!-- 手機直立方向提示遮罩 -->
     <div id="portrait-warning" class="fixed inset-0 z-50 bg-slate-950/95 text-white flex-col items-center justify-center p-6 text-center">
         <div class="text-6xl mb-4 animate-bounce">📱🔄</div>
         <h2 class="text-2xl font-black mb-2 text-amber-300">請將手機橫放以獲得最佳體驗</h2>
@@ -413,7 +339,6 @@
          ========================================== -->
     <header class="bg-[#1E1B18] border-b-4 border-black text-white px-3 py-2 sm:px-6 sm:py-2.5 shadow-lg flex items-center justify-between shrink-0 z-20">
         <div class="flex items-center gap-2.5 sm:gap-3">
-            <!-- 雙劍交叉像素徽章 (仿參考圖中央雙劍) -->
             <div class="bg-[#8B3A0E] border-2 border-amber-300 px-2 py-1 rounded-lg flex items-center gap-1 shadow">
                 <span class="text-sm sm:text-base">⚔️</span>
                 <span class="font-pixel text-[9px] sm:text-xs text-amber-200">TBCL 3-4</span>
@@ -429,7 +354,6 @@
             </div>
         </div>
 
-        <!-- 右側工具按鈕群：語法小抄、音效開關、重新設定 -->
         <div class="flex items-center gap-1.5 sm:gap-2">
             <button onclick="toggleModal('grammar-modal')" class="btn-pixel btn-gold font-black px-2.5 py-1.5 sm:px-3.5 sm:py-1.5 text-xs sm:text-sm flex items-center gap-1">
                 <span>📜</span>
@@ -446,26 +370,20 @@
     </header>
 
     <!-- ==========================================
-         畫面 1：像素 RPG 遊戲設定畫面 (Setup Screen)
+         畫面 1：遊戲設定畫面 (Setup Screen)
          ========================================== -->
     <main id="setup-screen" class="relative z-10 flex-1 flex flex-col items-center justify-center p-3 sm:p-5 overflow-y-auto">
-        
-        <!-- 仿參考圖片的超大像素遊戲主標題與冒險角色 -->
+        <!-- 遊戲大標題與像素角色 -->
         <div class="text-center mb-3 sm:mb-4 flex items-center justify-center gap-3 sm:gap-6">
-            <!-- 左側紅髮藍衣像素勇者 SVG -->
             <svg class="pixel-char-bounce w-12 h-14 sm:w-16 sm:h-20 shrink-0" viewBox="0 0 12 16" shape-rendering="crispEdges">
-                <!-- 橘紅頭髮 -->
                 <rect x="3" y="1" width="6" height="3" fill="#EA580C"/>
                 <rect x="2" y="2" width="8" height="3" fill="#C2410C"/>
-                <!-- 臉部 -->
                 <rect x="3" y="4" width="6" height="4" fill="#FED7AA"/>
                 <rect x="4" y="5" width="1" height="1" fill="#1E1B18"/>
                 <rect x="7" y="5" width="1" height="1" fill="#1E1B18"/>
-                <!-- 藍色上衣 -->
                 <rect x="3" y="8" width="6" height="4" fill="#1D4ED8"/>
                 <rect x="2" y="8" width="1" height="3" fill="#2563EB"/>
                 <rect x="9" y="8" width="1" height="3" fill="#2563EB"/>
-                <!-- 深綠褲子與黑鞋 -->
                 <rect x="3" y="12" width="2" height="3" fill="#14532D"/>
                 <rect x="7" y="12" width="2" height="3" fill="#14532D"/>
                 <rect x="2" y="15" width="3" height="1" fill="#1E1B18"/>
@@ -484,34 +402,28 @@
                 </p>
             </div>
 
-            <!-- 右側金髮紫裙像素公主/冒險者 SVG -->
             <svg class="pixel-char-bounce w-12 h-14 sm:w-16 sm:h-20 shrink-0" style="animation-delay: 0.4s;" viewBox="0 0 12 16" shape-rendering="crispEdges">
-                <!-- 金黃長髮 -->
                 <rect x="3" y="1" width="6" height="3" fill="#FACC15"/>
                 <rect x="2" y="2" width="8" height="6" fill="#EAB308"/>
-                <!-- 臉部 -->
                 <rect x="4" y="4" width="5" height="4" fill="#FED7AA"/>
                 <rect x="5" y="5" width="1" height="1" fill="#1E1B18"/>
                 <rect x="7" y="5" width="1" height="1" fill="#1E1B18"/>
-                <!-- 紅領巾與紫色長裙 -->
                 <rect x="4" y="8" width="5" height="1" fill="#DC2626"/>
                 <rect x="3" y="9" width="7" height="5" fill="#7E22CE"/>
                 <rect x="2" y="12" width="9" height="2" fill="#6B21A8"/>
-                <!-- 鞋子 -->
                 <rect x="3" y="14" width="2" height="2" fill="#1E1B18"/>
                 <rect x="7" y="14" width="2" height="2" fill="#1E1B18"/>
             </svg>
         </div>
 
-        <!-- 像素 RPG 設定面板 -->
+        <!-- 設定面板主體 -->
         <div class="w-full max-w-5xl pixel-box overflow-hidden animate-pop">
-            <!-- 設定標題欄 (木質深色標題條) -->
             <div class="bg-[#8B3A0E] border-b-4 border-[#1E1B18] text-white px-5 py-3 sm:px-7 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                     <h3 class="text-lg sm:text-xl font-black text-amber-200 flex items-center gap-2">
                         <span>⚔️ 冒險隊伍設定與規則</span>
                     </h3>
-                    <p class="font-vi text-xs sm:text-sm text-amber-100 font-bold">Thiết lập đội thi & Hướng dẫn cách chơi</p>
+                    <p class="font-vi text-xs sm:text-sm text-amber-100 font-bold">Thiết lập hình thức chơi & Hướng dẫn</p>
                 </div>
                 <div class="flex gap-2 text-xs font-black">
                     <span class="bg-[#1E1B18] text-amber-300 border-2 border-amber-400 px-3 py-1 rounded-lg">共 18 關卡</span>
@@ -520,26 +432,53 @@
             </div>
 
             <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 bg-[#FFFDF7]">
-                <!-- 左欄：班級組數、計時與題目範圍設定 (7 cols) -->
+                <!-- 左欄：選擇遊戲模式 (1人 vs 團隊) & 時間/關卡 -->
                 <div class="md:col-span-7 space-y-3.5">
-                    <!-- 1. 組數設定 -->
                     <div class="bg-amber-50/90 p-3.5 rounded-xl border-2 border-[#1E1B18]">
-                        <label class="block text-sm sm:text-base font-black text-slate-900 mb-1">
-                            1. 請輸入競賽組數（或人數）：<span class="text-[#8B3A0E] font-vi text-xs sm:text-sm font-extrabold">Số đội thi (2–8 đội)</span>
+                        <label class="block text-sm sm:text-base font-black text-slate-900 mb-2">
+                            1. 選擇遊戲模式：<span class="text-[#8B3A0E] font-vi text-xs sm:text-sm font-extrabold">Chọn hình thức chơi</span>
                         </label>
-                        <div class="flex items-center gap-3 mt-1.5">
-                            <button onclick="adjustTeamCount(-1)" class="btn-pixel btn-slate w-10 h-10 font-black text-xl flex items-center justify-center">－</button>
-                            <input id="team-count-input" type="number" min="2" max="8" value="4" onchange="renderTeamNameInputs()" class="w-20 h-10 text-center text-xl font-black border-3 border-[#1E1B18] rounded-xl bg-white text-[#8B3A0E] focus:outline-none">
-                            <button onclick="adjustTeamCount(1)" class="btn-pixel btn-cobalt w-10 h-10 font-black text-xl flex items-center justify-center">＋</button>
-                            <span class="text-xs sm:text-sm text-slate-700 font-bold">可自由修改隊伍名稱</span>
+                        
+                        <!-- 2 個模式切換按鈕 -->
+                        <div class="grid grid-cols-2 gap-2.5 mb-3">
+                            <button type="button" id="mode-solo-btn" onclick="setGameMode('solo')" class="btn-pixel btn-slate py-2.5 px-3 font-black flex flex-col items-center justify-center">
+                                <span class="text-sm sm:text-base">🧑 單人挑戰</span>
+                                <span class="font-vi text-xs font-bold opacity-90">Chơi 1 người</span>
+                            </button>
+                            <button type="button" id="mode-team-btn" onclick="setGameMode('team')" class="btn-pixel btn-emerald py-2.5 px-3 font-black flex flex-col items-center justify-center ring-4 ring-amber-400">
+                                <span class="text-sm sm:text-base">⚔️ 多人分組競賽</span>
+                                <span class="font-vi text-xs font-bold opacity-95">Chơi theo đội</span>
+                            </button>
                         </div>
-                        <!-- 動態組名輸入框 -->
-                        <div id="team-names-container" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2.5">
-                            <!-- JS 動態生成 -->
+
+                        <!-- 單人模式名稱輸入 -->
+                        <div id="solo-config-area" class="hidden pt-2 border-t-2 border-dashed border-amber-300">
+                            <label class="block text-xs sm:text-sm font-black text-slate-800 mb-1.5">
+                                請輸入玩家名稱：<span class="font-vi text-[#8B3A0E] font-bold">Tên người chơi</span>
+                            </label>
+                            <input id="solo-player-name" type="text" value="挑戰者" maxlength="12"
+                                class="w-full px-3 py-2 text-sm sm:text-base font-black text-center bg-white border-2 border-[#1E1B18] rounded-xl focus:bg-amber-100 focus:outline-none">
+                        </div>
+
+                        <!-- 團隊模式組數與組名設定 -->
+                        <div id="team-config-area" class="pt-2 border-t-2 border-dashed border-amber-300">
+                            <div class="flex items-center justify-between flex-wrap gap-2">
+                                <span class="text-xs sm:text-sm font-black text-slate-800">
+                                    隊伍數量：<span class="font-vi text-[#8B3A0E] font-bold">Số đội (2–8 đội)</span>
+                                </span>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" onclick="adjustTeamCount(-1)" class="btn-pixel btn-slate w-9 h-9 font-black text-lg flex items-center justify-center">－</button>
+                                    <input id="team-count-input" type="number" min="2" max="8" value="4" onchange="renderTeamNameInputs()" class="w-16 h-9 text-center text-lg font-black border-2 border-[#1E1B18] rounded-xl bg-white text-[#8B3A0E] focus:outline-none">
+                                    <button type="button" onclick="adjustTeamCount(1)" class="btn-pixel btn-cobalt w-9 h-9 font-black text-lg flex items-center justify-center">＋</button>
+                                </div>
+                            </div>
+                            <div id="team-names-container" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2.5">
+                                <!-- JS 動態生成組名 -->
+                            </div>
                         </div>
                     </div>
 
-                    <!-- 2. 每題倒數秒數 & 關卡選擇 -->
+                    <!-- 每題倒數秒數 & 關卡選擇 -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="bg-amber-50/90 p-3.5 rounded-xl border-2 border-[#1E1B18]">
                             <label class="block text-sm font-black text-slate-900 mb-1">
@@ -567,7 +506,7 @@
                     </div>
                 </div>
 
-                <!-- 右欄：色彩主題與規則說明卡片 + 仿圖片 START 木頭按鈕 (5 cols) -->
+                <!-- 右欄：規則說明 & START 按鈕 -->
                 <div class="md:col-span-5 flex flex-col justify-between bg-sky-100/90 p-4 rounded-xl border-2 border-[#1E1B18]">
                     <div>
                         <h3 class="text-base font-black text-slate-900 mb-2 flex items-center gap-1.5">
@@ -577,28 +516,27 @@
                             <li class="flex items-start gap-2">
                                 <span class="w-4 h-4 rounded bg-cobalt-600 border border-black shrink-0 mt-0.5"></span>
                                 <div>
-                                    <strong class="text-cobalt-700">皇家藍（結構一）：</strong>人或物自己移動的方向（例如：進來、出去、過去）。
+                                    <strong class="text-cobalt-700">皇家藍（結構一）：</strong>人或物自己移動的方向（進來、出去、過去）。
                                     <div class="font-vi text-[11px] text-slate-600 font-bold">Cấu trúc 1: Động từ chỉ phương hướng + 來/去</div>
                                 </div>
                             </li>
                             <li class="flex items-start gap-2">
                                 <span class="w-4 h-4 rounded bg-coral-500 border border-black shrink-0 mt-0.5"></span>
                                 <div>
-                                    <strong class="text-coral-600">夕陽橘（結構二）：</strong>動作讓東西移動（例如：搬進去、拿出來、買回來）。
+                                    <strong class="text-coral-600">夕陽橘（結構二）：</strong>動作讓東西移動（搬進去、拿出來、買回來）。
                                     <div class="font-vi text-[11px] text-slate-600 font-bold">Cấu trúc 2: Động từ tác động làm vật di chuyển + 來/去</div>
                                 </div>
                             </li>
                             <li class="flex items-start gap-2">
                                 <span class="text-base leading-none">👩‍🏫</span>
                                 <div>
-                                    <strong>教師控制台：</strong>下方計分板點擊隊伍可切換答題順序，並可隨時用 <b>+10 / -5</b> 手動加減分。
+                                    <strong>計分控制：</strong>答對得 10 分，老師也可隨時在下方用 <b>+10 / -5</b> 手動加減分。
                                 </div>
                             </li>
                         </ul>
                     </div>
 
-                    <!-- 仿參考圖片中央 START 木褐色大按鈕 -->
-                    <button onclick="startGame()" class="btn-pixel btn-wood w-full py-3 mt-3 rounded-full font-black text-lg sm:text-xl tracking-widest flex flex-col items-center justify-center">
+                    <button type="button" onclick="startGame()" class="btn-pixel btn-wood w-full py-3 mt-3 rounded-full font-black text-lg sm:text-xl tracking-widest flex flex-col items-center justify-center">
                         <span class="font-pixel text-sm sm:text-base text-amber-200 mb-0.5">▶ START</span>
                         <span class="text-xs sm:text-sm font-black">開始闖關 / BẮT ĐẦU</span>
                     </button>
@@ -609,13 +547,11 @@
 
     <!-- ==========================================
          畫面 2：主遊戲闖關畫面 (Game Play Screen)
-         針對手機橫向與電腦投影最佳化配置
          ========================================== -->
     <main id="game-screen" class="hidden relative z-10 flex-1 flex flex-col justify-between p-2 sm:p-3.5 max-w-7xl w-full mx-auto gap-2 sm:gap-3">
 
-        <!-- 頂部狀態控制列：關卡進度、當前答題組別、倒數計時控制器 -->
+        <!-- 頂部狀態控制列 -->
         <section class="pixel-box px-3 py-2 sm:px-5 sm:py-2 flex flex-wrap items-center justify-between gap-2">
-            <!-- 左：題號與分類標籤 -->
             <div class="flex items-center gap-2 sm:gap-3">
                 <div class="bg-[#1E1B18] text-white font-black px-3 py-1 rounded-lg text-xs sm:text-sm border-2 border-amber-400">
                     STAGE <span id="q-current" class="text-amber-300 font-pixel text-xs">1</span> / <span id="q-total">18</span>
@@ -625,14 +561,12 @@
                 </span>
             </div>
 
-            <!-- 中：目前輪到哪一組 -->
             <div class="flex items-center gap-2 bg-amber-200 border-2 border-[#1E1B18] px-3 py-1 rounded-lg">
-                <span class="text-xs sm:text-sm font-black text-slate-800">⚔️ 輪到：</span>
+                <span id="turn-label-prefix" class="text-xs sm:text-sm font-black text-slate-800">⚔️ 輪到：</span>
                 <span id="active-team-display" class="text-sm sm:text-base font-black text-[#8B3A0E]">第 1 組</span>
-                <span class="font-vi text-[11px] text-slate-700 font-bold hidden sm:inline">(Lượt đội)</span>
+                <span id="turn-label-vi" class="font-vi text-[11px] text-slate-700 font-bold hidden sm:inline">(Lượt đội)</span>
             </div>
 
-            <!-- 右：倒數計時器與教師手動控制按鈕 (暫停 / 繼續 / 重設) -->
             <div class="flex items-center gap-1.5 sm:gap-2 bg-slate-100 px-2.5 py-1 rounded-lg border-2 border-[#1E1B18]">
                 <span class="text-base sm:text-lg">⏳</span>
                 <span id="timer-display" class="font-vi font-black text-xl sm:text-2xl text-slate-900 w-9 text-center">30</span>
@@ -647,13 +581,11 @@
             </div>
         </section>
 
-        <!-- 中央核心題目與選項區 (橫向雙欄自適應設計，手機橫屏也能一眼看清) -->
+        <!-- 中央核心題目與選項區 -->
         <section class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-4 items-stretch">
-            
-            <!-- 左側：像素 RPG 題目對話框（含拼音、繁體中文句子、越南語翻譯提示） -->
+            <!-- 左側題目區 -->
             <div id="question-card" class="md:col-span-7 pixel-box border-t-8 border-t-cobalt-600 p-4 sm:p-5 flex flex-col justify-between relative">
                 <div>
-                    <!-- 題目指令 -->
                     <div class="flex items-center justify-between border-b-2 border-dashed border-slate-300 pb-2 mb-2.5">
                         <span class="text-xs sm:text-sm font-black text-slate-700">
                             💬 請選出最適合填入空格的詞語：
@@ -663,7 +595,7 @@
                         </span>
                     </div>
 
-                    <!-- 拼音 + 繁體中文題目句 (Chữ Hán ở trên, Pinyin ở dưới) -->
+                    <!-- Chữ Hán ở trên, Pinyin ở dưới -->
                     <div class="my-2 sm:my-3">
                         <h2 id="q-sentence" class="text-xl sm:text-3xl font-black text-slate-950 leading-snug tracking-wide mb-2">
                             <!-- 動態填入題目 -->
@@ -674,7 +606,7 @@
                     </div>
                 </div>
 
-                <!-- 越南語輔助說明框 (Giúp học sinh hiểu đề bài) -->
+                <!-- 越南語輔助說明框 -->
                 <div class="bg-amber-100/90 border-2 border-[#1E1B18] rounded-xl p-2.5 sm:p-3 mt-2 shadow-inner">
                     <div class="flex items-center gap-1.5 text-xs font-black text-[#8B3A0E] mb-0.5">
                         <span>🇻🇳 越南語任務提示 (Gợi ý nghĩa tiếng Việt):</span>
@@ -685,16 +617,15 @@
                 </div>
             </div>
 
-            <!-- 右側：4 個像素 3D 立體選項按鈕 + 作答結果與解析區 -->
+            <!-- 右側 4 個彩色選項與解答區 -->
             <div class="md:col-span-5 flex flex-col justify-between gap-2.5">
-                <!-- 選項網格 -->
                 <div id="options-grid" class="grid grid-cols-2 gap-2.5 sm:gap-3 flex-1">
                     <!-- JS 動態生成 4 個選項按鈕 -->
                 </div>
 
-                <!-- 作答後顯示正確答案、解析與下一題按鈕 -->
+                <!-- 作答後顯示正確答案、雙語解析與下一題按鈕 -->
                 <div id="feedback-box" class="hidden pixel-box-dark text-white p-3 sm:p-4 animate-pop">
-                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <div class="flex items-center justify-between gap-2 mb-2">
                         <div class="flex items-center gap-2">
                             <span id="feedback-icon" class="text-2xl">🎉</span>
                             <div>
@@ -708,12 +639,12 @@
                             下一關 ➔
                         </button>
                     </div>
-                    <p id="feedback-explanation" class="text-xs text-amber-100 bg-black/50 border border-slate-700 p-2 rounded-lg leading-relaxed">
-                        <!-- 動態顯示文法或生詞解釋 -->
-                    </p>
+                    <div id="feedback-explanation" class="text-xs bg-black/55 border border-slate-700 p-2.5 rounded-lg leading-relaxed space-y-1.5">
+                        <!-- 動態顯示中文與越南語解析 -->
+                    </div>
                 </div>
 
-                <!-- 教師直接公布答案按鈕 -->
+                <!-- 直接顯示答案按鈕 -->
                 <div id="teacher-reveal-bar" class="flex justify-end">
                     <button onclick="revealAnswerDirectly()" class="btn-pixel btn-gold font-black px-3.5 py-1.5 text-xs">
                         👁️ 直接顯示正確答案 / Hiện đáp án
@@ -722,21 +653,18 @@
             </div>
         </section>
 
-        <!-- ==========================================
-             底部：多人競賽即時計分板（支援手動加分/扣分）
-             ========================================== -->
+        <!-- 底部即時計分板 -->
         <section class="pixel-box-dark text-white p-2 sm:p-3">
             <div class="flex items-center justify-between px-1 mb-1.5">
-                <span class="text-[11px] sm:text-xs font-bold text-amber-300">
+                <span id="scoreboard-hint-text" class="text-[11px] sm:text-xs font-bold text-amber-300">
                     🏆 隊伍積分榜（點擊隊伍切換當前答題組，按鈕可隨時加減分）
                 </span>
                 <button onclick="endGame()" class="text-[11px] sm:text-xs font-black text-cyan-300 hover:text-cyan-200 underline">
-                    提前結束並看排行榜 ➔
+                    提前結束並看結算 ➔
                 </button>
             </div>
-            <!-- 橫向彈性排列各組計分卡 -->
             <div id="scoreboard-container" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                <!-- JS 動態生成各組計分卡 -->
+                <!-- JS 動態生成計分卡 -->
             </div>
         </section>
     </main>
@@ -748,27 +676,25 @@
         <div class="w-full max-w-4xl pixel-box overflow-hidden animate-pop">
             <div class="bg-[#8B3A0E] border-b-4 border-[#1E1B18] text-white p-4 sm:p-5 text-center">
                 <div class="text-4xl sm:text-5xl mb-1">👑🏆</div>
-                <h2 class="pixel-hero-title text-2xl sm:text-3xl font-black tracking-wide">冒險最終排行榜</h2>
-                <p class="font-vi text-sm sm:text-base font-extrabold text-amber-200 mt-1">BẢNG XẾP HẠNG CHUNG CUỘC</p>
+                <h2 id="leaderboard-main-title" class="pixel-hero-title text-2xl sm:text-3xl font-black tracking-wide">冒險最終排行榜</h2>
+                <p id="leaderboard-sub-title" class="font-vi text-sm sm:text-base font-extrabold text-amber-200 mt-1">BẢNG XẾP HẠNG CHUNG CUỘC</p>
             </div>
 
             <div class="p-4 sm:p-6 bg-[#FFFDF7]">
-                <!-- 前三名頒獎台與完整排名列表 -->
                 <div id="leaderboard-list" class="space-y-2.5 max-h-[50vh] overflow-y-auto pr-1">
                     <!-- JS 動態生成排名 -->
                 </div>
 
                 <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
                     <button onclick="restartSameTeams()" class="btn-pixel btn-wood px-6 py-3 font-black text-base flex items-center justify-center gap-2">
-                        <span>🔄 原班人馬再戰一次</span>
+                        <span>🔄 再挑戰一次</span>
                         <span class="font-vi text-xs font-bold">/ Chơi lại</span>
                     </button>
                     <button onclick="returnToSetup()" class="btn-pixel btn-cobalt px-6 py-3 font-black text-base flex items-center justify-center gap-2">
-                        <span>⚙️ 重新設定隊伍與關卡</span>
+                        <span>⚙️ 重新設定模式與關卡</span>
                     </button>
                 </div>
 
-                <!-- Dòng bản quyền trang trọng ở cuối bảng xếp hạng -->
                 <div class="mt-4 pt-3 border-t-2 border-dashed border-amber-300 text-center">
                     <span class="font-pixel text-[10px] sm:text-xs text-[#8B3A0E] tracking-wide">
                         GAME BY XINYULAOSHI • AI ASSISTED
@@ -778,7 +704,7 @@
         </div>
     </main>
 
-    <!-- 底部像素草地與泥土地板條 (仿參考圖片最底部的綠草泥土層 + 像素版權標記) -->
+    <!-- 底部像素草地與泥土地板條 + 版權 -->
     <footer class="pixel-ground-bar shrink-0 z-20 flex items-center justify-center px-3">
         <span class="font-pixel text-[8px] sm:text-[10px] text-amber-100/95 tracking-wider drop-shadow-[0_1px_0_#1E1B18]">
             GAME BY XINYULAOSHI • AI ASSISTED
@@ -786,7 +712,7 @@
     </footer>
 
     <!-- ==========================================
-         彈出視窗：語法與生詞重點複習 (Grammar & Vocab Modal)
+         彈出視窗：語法與生詞重點複習
          ========================================== -->
     <div id="grammar-modal" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
         <div class="pixel-box w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden animate-pop">
@@ -799,10 +725,8 @@
             </div>
 
             <div class="p-4 sm:p-6 overflow-y-auto space-y-5 text-sm bg-[#FFFDF7]">
-                <!-- 語法結構對比 -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- 結構一：皇家藍 -->
-                    <div class="bg-blue-50 border-3 border-[#1E1B18] rounded-xl p-4 shadow-[4px_4px_0_#1D4ED8]">
+                    <div class="bg-blue-50 border-[3px] border-[#1E1B18] rounded-xl p-4 shadow-[4px_4px_0_#1D4ED8]">
                         <span class="bg-cobalt-600 text-white border border-black text-xs font-black px-2.5 py-1 rounded">結構一 (Cấu trúc 1)</span>
                         <h4 class="text-base font-black text-cobalt-800 mt-2">方向動詞 ＋ 來 / 去</h4>
                         <p class="font-vi text-xs font-extrabold text-cobalt-700 mb-2">Động từ chỉ phương hướng + 來/去</p>
@@ -816,8 +740,7 @@
                         </div>
                     </div>
 
-                    <!-- 結構二：夕陽橘 -->
-                    <div class="bg-orange-50 border-3 border-[#1E1B18] rounded-xl p-4 shadow-[4px_4px_0_#EA580C]">
+                    <div class="bg-orange-50 border-[3px] border-[#1E1B18] rounded-xl p-4 shadow-[4px_4px_0_#EA580C]">
                         <span class="bg-coral-500 text-white border border-black text-xs font-black px-2.5 py-1 rounded">結構二 (Cấu trúc 2)</span>
                         <h4 class="text-base font-black text-coral-700 mt-2">動作動詞 ＋ 趨向補語 ＋ 來 / 去</h4>
                         <p class="font-vi text-xs font-extrabold text-coral-600 mb-2">Động từ tác động làm vật di chuyển + 來/去</p>
@@ -832,7 +755,6 @@
                     </div>
                 </div>
 
-                <!-- 本課重點生詞表 -->
                 <div>
                     <h4 class="font-black text-slate-900 text-base mb-2">🏠 租屋重點生詞表 (Từ vựng trọng tâm)</h4>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
@@ -858,7 +780,7 @@
         </div>
     </div>
 
-    <!-- 自訂確認對話框（取代系統 confirm()） -->
+    <!-- 自訂確認對話框 -->
     <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
         <div class="pixel-box max-w-sm w-full p-6 text-center animate-pop">
             <div class="text-4xl mb-2">⚠️</div>
@@ -875,14 +797,6 @@
          JavaScript 遊戲核心邏輯與題庫資料
          ========================================== -->
     <script>
-        /**
-         * 題庫設計說明：
-         * 1. 嚴格控制所有漢字與詞彙於 TBCL 3-4 級（初中級）範圍，符合臺灣華語日常用語。
-         * 2. type 分為三類：
-         *    - 'vocab'：租屋核心詞彙
-         *    - 'grammar1'：結構一（方向動詞 + 來/去，鈷藍色主題 #2563EB）
-         *    - 'grammar2'：結構二（動作使物移動 + 來/去，珊瑚橙主題 #F97316）
-         */
         const QUESTION_BANK = [
             // --- 第一部分：租屋核心生詞 (8題) ---
             {
@@ -893,7 +807,8 @@
                 vietnamese: 'Tiền thuê nhà của căn hộ này mỗi tháng hết 12.000 Đài tệ, nhưng chưa bao gồm tiền nước và tiền điện.',
                 options: ['房租', '押金', '便利商店', '房東'],
                 answer: '房租',
-                explanation: '「房租 (fángzū)」指每個月租房子要付的錢；「押金 (yājīn)」則是簽約時先放著、退租時會還的保證金。'
+                explanation: '「房租 (fángzū)」指每個月租房子要付的錢；「押金 (yājīn)」則是簽約時先放著、退租時會還的保證金。',
+                explanationVi: '“房租 (fángzū)” là tiền thuê nhà phải trả mỗi tháng; còn “押金 (yājīn)” là tiền đặt cọc khi ký hợp đồng và sẽ được hoàn lại khi trả phòng.'
             },
             {
                 type: 'vocab',
@@ -903,7 +818,8 @@
                 vietnamese: 'Khi ký hợp đồng, ngoài tiền thuê nhà tháng đầu tiên ra, còn phải trả 2 tháng tiền đặt cọc.',
                 options: ['押金', '電費', '費用', '公寓'],
                 answer: '押金',
-                explanation: '在臺灣租房子，簽約時通常要先付一到兩個月的「押金 (yājīn)」。'
+                explanation: '在臺灣租房子，簽約時通常要先付一到兩個月的「押金 (yājīn)」。',
+                explanationVi: 'Khi thuê nhà ở Đài Loan, lúc ký hợp đồng thường phải trả trước 1 đến 2 tháng tiền đặt cọc “押金 (yājīn)”.'
             },
             {
                 type: 'vocab',
@@ -913,7 +829,8 @@
                 vietnamese: 'Ngay dưới tầng trệt tòa nhà này có một cửa hàng tiện lợi, mua đồ vô cùng tiện lợi.',
                 options: ['便利商店', '公寓', '費用', '押金'],
                 answer: '便利商店',
-                explanation: '「便利商店 (biànlì shāngdiàn)」是臺灣人每天都會去買飲料、繳費的地方（例如 7-11、全家）。'
+                explanation: '「便利商店 (biànlì shāngdiàn)」是臺灣人每天都會去買飲料、繳費的地方（例如 7-11、全家）。',
+                explanationVi: '“便利商店 (biànlì shāngdiàn)” là cửa hàng tiện lợi (như 7-Eleven, FamilyMart) nơi người Đài Loan mua đồ uống và thanh toán hóa đơn hằng ngày.'
             },
             {
                 type: 'vocab',
@@ -923,7 +840,8 @@
                 vietnamese: 'Chủ nhà nói trong tiền thuê nhà đã bao gồm tiền mạng và tiền nước rồi, nên rất hời.',
                 options: ['包括', '出租', '簽約', '剩'],
                 answer: '包括',
-                explanation: '「包括 (bāokuò)」表示包含在裡面（bao gồm）。'
+                explanation: '「包括 (bāokuò)」表示包含在裡面（bao gồm）。',
+                explanationVi: '“包括 (bāokuò)” nghĩa là bao gồm, tính gộp bên trong.'
             },
             {
                 type: 'vocab',
@@ -933,7 +851,8 @@
                 vietnamese: 'Cửa sổ căn phòng này rất lớn, ánh nắng chiếu vào, trông có vẻ vô cùng thoải mái.',
                 options: ['看起來', '聽起來', '出來', '過來'],
                 answer: '看起來',
-                explanation: '用眼睛看覺得很舒服，所以用「看起來 (kàn qǐlái)」。'
+                explanation: '用眼睛看覺得很舒服，所以用「看起來 (kàn qǐlái)」。',
+                explanationVi: 'Nhìn bằng mắt thấy rất thoải mái nên dùng “看起來 (kàn qǐlái)” (trông có vẻ).'
             },
             {
                 type: 'vocab',
@@ -943,7 +862,8 @@
                 vietnamese: 'Căn hộ này rất gần trường học, tiền thuê cũng không đắt, đề nghị này nghe có vẻ rất ổn.',
                 options: ['聽起來', '看起來', '出來', '過去'],
                 answer: '聽起來',
-                explanation: '用耳朵聽到別人的話或建議，覺得不錯，要用「聽起來 (tīng qǐlái)」。'
+                explanation: '用耳朵聽到別人的話或建議，覺得不錯，要用「聽起來 (tīng qǐlái)」。',
+                explanationVi: 'Nghe bằng tai lời nói hoặc đề nghị của người khác và thấy hay thì dùng “聽起來 (tīng qǐlái)” (nghe có vẻ).'
             },
             {
                 type: 'vocab',
@@ -953,7 +873,8 @@
                 vietnamese: 'Mùa hè nóng quá, tôi nhờ chủ nhà lắp giúp tôi một chiếc máy lạnh trong phòng.',
                 options: ['替', '陪', '租', '剩'],
                 answer: '替',
-                explanation: '「替 (tì)」表示幫別人做某件事（thay, giúp）；「裝 (zhuāng)」是安裝設備。'
+                explanation: '「替 (tì)」表示幫別人做某件事（thay, giúp）；「裝 (zhuāng)」是安裝設備。',
+                explanationVi: '“替 (tì)” biểu thị làm giúp, làm thay cho người khác; “裝 (zhuāng)” là lắp đặt thiết bị.'
             },
             {
                 type: 'vocab',
@@ -963,7 +884,8 @@
                 vietnamese: 'Tòa chung cư này chỉ còn lại phòng trống cuối cùng thôi, nếu bạn thích thì mau ký hợp đồng đi!',
                 options: ['剩', '搬', '租', '裝'],
                 answer: '剩',
-                explanation: '「剩 (shèng)」表示全部裡面還留下的部分（còn lại）。'
+                explanation: '「剩 (shèng)」表示全部裡面還留下的部分（còn lại）。',
+                explanationVi: '“剩 (shèng)” biểu thị phần còn sót lại trong tổng số (còn lại).'
             },
 
             // --- 第二部分：結構一（方向動詞 + 來/去）(5題 - 鈷藍色) ---
@@ -975,7 +897,8 @@
                 vietnamese: 'Chủ nhà đã đợi chúng ta ở dưới lầu rồi, chúng ta mau đi xuống đó xem nhà thôi!',
                 options: ['下去', '下來', '上來', '進去'],
                 answer: '下去',
-                explanation: '說話者在樓上，要往樓下走（離開說話者現在的位置），所以用「下去 (xiàqù)」。'
+                explanation: '說話者在樓上，要往樓下走（離開說話者現在的位置），所以用「下去 (xiàqù)」。',
+                explanationVi: 'Người nói đang ở trên lầu, chuẩn bị đi xuống lầu dưới (rời xa vị trí hiện tại của người nói), nên dùng “下去 (xiàqù)”.'
             },
             {
                 type: 'grammar1',
@@ -985,7 +908,8 @@
                 vietnamese: 'Bên ngoài mưa to rồi, bạn đừng đứng ở cửa nữa, mau đi vào đây đi!',
                 options: ['進來', '進去', '出來', '出去'],
                 answer: '進來',
-                explanation: '說話者在屋子裡面，請外面的人朝向自己走進屋內，所以用「進來 (jìnlái)」。'
+                explanation: '說話者在屋子裡面，請外面的人朝向自己走進屋內，所以用「進來 (jìnlái)」。',
+                explanationVi: 'Người nói đang ở trong phòng, gọi người bên ngoài bước vào hướng về phía mình nên dùng “進來 (jìnlái)”.'
             },
             {
                 type: 'grammar1',
@@ -995,7 +919,8 @@
                 vietnamese: 'Tôi đang ở cửa hàng tiện lợi dưới lầu chung cư, bây giờ bạn có tiện qua đây một lát không?',
                 options: ['過來', '過去', '回去', '起來'],
                 answer: '過來',
-                explanation: '說話者在便利商店，請對方朝向自己的位置移動，所以用「過來 (guòlái)」。'
+                explanation: '說話者在便利商店，請對方朝向自己的位置移動，所以用「過來 (guòlái)」。',
+                explanationVi: 'Người nói đang ở cửa hàng tiện lợi, mời đối phương di chuyển về phía mình nên dùng “過來 (guòlái)”.'
             },
             {
                 type: 'grammar1',
@@ -1005,7 +930,8 @@
                 vietnamese: 'Cửa phòng này đang khóa, chúng ta không có chìa khóa, nên không đi vào được.',
                 options: ['不進去', '不進來', '不出來', '不出去'],
                 answer: '不進去',
-                explanation: '兩個人都在門外，無法進入裡面（離開目前位置），加上可能補語「不」，成為「走不進去」。'
+                explanation: '兩個人都在門外，無法進入裡面（離開目前位置），加上可能補語「不」，成為「走不進去」。',
+                explanationVi: 'Cả hai đều đang ở ngoài cửa, không thể đi vào bên trong (rời xa vị trí hiện tại), thêm bổ ngữ khả năng “不” thành “走不進去”.'
             },
             {
                 type: 'grammar1',
@@ -1015,7 +941,8 @@
                 vietnamese: 'Chủ nhà ở trong phòng sắp xếp hợp đồng, một lát sau mới đi ra đây ký hợp đồng với chúng tôi.',
                 options: ['出來', '出去', '進去', '上去'],
                 answer: '出來',
-                explanation: '我們在屋子外面，房東從裡面朝向我們走出來，所以用「出來 (chūlái)」。'
+                explanation: '我們在屋子外面，房東從裡面朝向我們走出來，所以用「出來 (chūlái)」。',
+                explanationVi: 'Chúng tôi đang ở ngoài phòng, chủ nhà từ bên trong đi ra hướng về phía chúng tôi nên dùng “出來 (chūlái)”.'
             },
 
             // --- 第三部分：結構二（動作使物移動 + 來/去）(5題 - 珊瑚橙) ---
@@ -1027,7 +954,8 @@
                 vietnamese: 'Tôi đã ký hợp đồng xong rồi, ngày mai sẽ chuyển tất cả hành lý vào căn hộ mới.',
                 options: ['搬進去', '搬出來', '走進去', '跑出來'],
                 answer: '搬進去',
-                explanation: '動作「搬」讓行李移動到新公寓裡面（目前人還不在新公寓裡），所以用「搬進去 (bān jìnqù)」。'
+                explanation: '動作「搬」讓行李移動到新公寓裡面（目前人還不在新公寓裡），所以用「搬進去 (bān jìnqù)」。',
+                explanationVi: 'Động tác “搬” (dọn/chuyển) làm hành lý di chuyển vào bên trong căn hộ mới (hiện tại người nói chưa ở trong đó), nên dùng “搬進去 (bān jìnqù)”.'
             },
             {
                 type: 'grammar2',
@@ -1037,7 +965,8 @@
                 vietnamese: 'Khi ký hợp đồng, chủ nhà mời tôi lấy chứng minh thư và tiền đặt cọc ra.',
                 options: ['拿出來', '拿進去', '搬上去', '走出來'],
                 answer: '拿出來',
-                explanation: '動作「拿」讓東西從包包裡面移到外面（朝向大家眼前），所以用「拿出來 (ná chūlái)」。'
+                explanation: '動作「拿」讓東西從包包裡面移到外面（朝向大家眼前），所以用「拿出來 (ná chūlái)」。',
+                explanationVi: 'Động tác “拿” (lấy/cầm) làm đồ vật từ trong túi di chuyển ra ngoài (hướng về phía mọi người), nên dùng “拿出來 (ná chūlái)”.'
             },
             {
                 type: 'grammar2',
@@ -1047,7 +976,8 @@
                 vietnamese: 'Cái bàn học này nặng quá, một mình tôi không khiêng lên lầu 3 nổi, bạn có thể khiêng cùng tôi không?',
                 options: ['不上去', '不上來', '不下去', '不進來'],
                 answer: '不上去',
-                explanation: '人在一樓，要把重物「搬」到三樓（向上且遠離一樓），加上無法完成，用「搬不上去」。'
+                explanation: '人在一樓，要把重物「搬」到三樓（向上且遠離一樓），加上無法完成，用「搬不上去」。',
+                explanationVi: 'Đang ở tầng 1, muốn khiêng vật nặng lên tầng 3 (hướng lên trên và rời xa tầng 1), kết hợp không thể hoàn thành nên dùng “搬不上去”.'
             },
             {
                 type: 'grammar2',
@@ -1057,7 +987,8 @@
                 vietnamese: 'Tôi xuống cửa hàng tiện lợi dưới lầu mua mang về hai ly cà phê, mời chủ nhà uống.',
                 options: ['買回來', '買回去', '走回來', '跑過去'],
                 answer: '買回來',
-                explanation: '動作「買」讓咖啡從便利商店被帶回到現在的房子裡，所以用「買回來 (mǎi huílái)」。'
+                explanation: '動作「買」讓咖啡從便利商店被帶回到現在的房子裡，所以用「買回來 (mǎi huílái)」。',
+                explanationVi: 'Động tác “買” (mua) làm ly cà phê được mang từ cửa hàng tiện lợi trở về căn hộ hiện tại, nên dùng “買回來 (mǎi huílái)”.'
             },
             {
                 type: 'grammar2',
@@ -1067,14 +998,11 @@
                 vietnamese: 'Chủ nhà mua giúp chúng tôi một chiếc tivi mới, thợ đang khiêng tivi lên đây.',
                 options: ['搬上來', '搬下去', '走上來', '拿下去'],
                 answer: '搬上來',
-                explanation: '我們在樓上房間裡，工人正把電視從樓下朝我們這裡搬，所以用「搬上來 (bān shànglái)」。'
+                explanation: '我們在樓上房間裡，工人正把電視從樓下朝我們這裡搬，所以用「搬上來 (bān shànglái)」。',
+                explanationVi: 'Chúng tôi đang ở phòng trên lầu, người thợ đang khiêng tivi từ dưới lầu hướng lên chỗ chúng tôi nên dùng “搬上來 (bān shànglái)”.'
             }
         ];
 
-        // ==========================================
-        // 遊戲狀態變數 (Game State)
-        // ==========================================
-        // Bảng tra cứu Pinyin cho các từ vựng trong 4 đáp án (hỗ trợ học sinh mới học)
         const OPTION_PINYIN_MAP = {
             '房租': 'fángzū',
             '押金': 'yājīn',
@@ -1121,7 +1049,6 @@
             '不上去': 'bú shàngqù',
             '不上來': 'bú shànglái',
             '不下去': 'bú xiàqù',
-            '不進來': 'bú jìnlái',
             '買回來': 'mǎi huílái',
             '買回去': 'mǎi huíqù',
             '走回來': 'zǒu huílái',
@@ -1132,24 +1059,23 @@
             '拿下去': 'ná xiàqù'
         };
 
-        let teams = []; // [{ id: 0, name: '第 1 組', score: 0 }]
+        let gameMode = 'team'; // 'solo' 或 'team'
+        let teams = [];
         let activeTeamIndex = 0;
         let filteredQuestions = [];
         let currentQIndex = 0;
         let isAnswered = false;
 
-        // 計時器狀態
         let defaultDuration = 30;
         let timeLeft = 30;
         let timerInterval = null;
         let isTimerPaused = false;
 
-        // 音效開關
         let soundEnabled = true;
         let audioCtx = null;
 
         // ==========================================
-        // Web Audio API 音效合成器 (無需外部檔案)
+        // Web Audio API 音效合成器
         // ==========================================
         function initAudio() {
             if (!audioCtx) {
@@ -1176,7 +1102,6 @@
                 gain.connect(audioCtx.destination);
 
                 if (type === 'click') {
-                    // 清脆點擊音
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(600, now);
                     osc.frequency.exponentialRampToValueAtTime(850, now + 0.06);
@@ -1185,7 +1110,6 @@
                     osc.start(now);
                     osc.stop(now + 0.06);
                 } else if (type === 'correct') {
-                    // 答對歡快雙音 (C5 -> E5 -> G5)
                     const notes = [523.25, 659.25, 783.99];
                     notes.forEach((freq, idx) => {
                         const o = audioCtx.createOscillator();
@@ -1200,7 +1124,6 @@
                         o.stop(now + idx * 0.09 + 0.25);
                     });
                 } else if (type === 'wrong') {
-                    // 答錯低沉提示音
                     osc.type = 'sawtooth';
                     osc.frequency.setValueAtTime(220, now);
                     osc.frequency.linearRampToValueAtTime(150, now + 0.28);
@@ -1209,7 +1132,6 @@
                     osc.start(now);
                     osc.stop(now + 0.28);
                 } else if (type === 'tick') {
-                    // 最後 5 秒倒數滴答聲
                     osc.type = 'sine';
                     osc.frequency.setValueAtTime(880, now);
                     gain.gain.setValueAtTime(0.12, now);
@@ -1217,7 +1139,6 @@
                     osc.start(now);
                     osc.stop(now + 0.05);
                 } else if (type === 'timeup') {
-                    // 時間到鈴聲
                     osc.type = 'square';
                     osc.frequency.setValueAtTime(330, now);
                     osc.frequency.setValueAtTime(260, now + 0.18);
@@ -1226,7 +1147,6 @@
                     osc.start(now);
                     osc.stop(now + 0.45);
                 } else if (type === 'fanfare') {
-                    // 遊戲結束勝利號角
                     const melody = [523.25, 659.25, 783.99, 1046.5];
                     melody.forEach((freq, idx) => {
                         const o = audioCtx.createOscillator();
@@ -1256,6 +1176,27 @@
         // ==========================================
         // 設定畫面功能 (Setup Functions)
         // ==========================================
+        function setGameMode(mode) {
+            playSound('click');
+            gameMode = mode;
+            const soloBtn = document.getElementById('mode-solo-btn');
+            const teamBtn = document.getElementById('mode-team-btn');
+            const soloArea = document.getElementById('solo-config-area');
+            const teamArea = document.getElementById('team-config-area');
+
+            if (mode === 'solo') {
+                soloBtn.className = 'btn-pixel btn-emerald py-2.5 px-3 font-black flex flex-col items-center justify-center ring-4 ring-amber-400';
+                teamBtn.className = 'btn-pixel btn-slate py-2.5 px-3 font-black flex flex-col items-center justify-center opacity-85';
+                soloArea.classList.remove('hidden');
+                teamArea.classList.add('hidden');
+            } else {
+                teamBtn.className = 'btn-pixel btn-emerald py-2.5 px-3 font-black flex flex-col items-center justify-center ring-4 ring-amber-400';
+                soloBtn.className = 'btn-pixel btn-slate py-2.5 px-3 font-black flex flex-col items-center justify-center opacity-85';
+                teamArea.classList.remove('hidden');
+                soloArea.classList.add('hidden');
+            }
+        }
+
         function adjustTeamCount(delta) {
             playSound('click');
             const input = document.getElementById('team-count-input');
@@ -1284,7 +1225,6 @@
             }
         }
 
-        // 初始化組名輸入框
         window.addEventListener('DOMContentLoaded', () => {
             renderTeamNameInputs();
         });
@@ -1294,12 +1234,19 @@
         // ==========================================
         function startGame() {
             playSound('click');
-            const count = parseInt(document.getElementById('team-count-input').value) || 4;
             teams = [];
-            for (let i = 0; i < count; i++) {
-                const nameEl = document.getElementById(`team-name-${i}`);
-                const name = nameEl && nameEl.value.trim() ? nameEl.value.trim() : `第 ${i + 1} 組`;
-                teams.push({ id: i, name: name, score: 0 });
+
+            if (gameMode === 'solo') {
+                const soloNameEl = document.getElementById('solo-player-name');
+                const playerName = soloNameEl && soloNameEl.value.trim() ? soloNameEl.value.trim() : '挑戰者';
+                teams.push({ id: 0, name: playerName, score: 0 });
+            } else {
+                const count = parseInt(document.getElementById('team-count-input').value) || 4;
+                for (let i = 0; i < count; i++) {
+                    const nameEl = document.getElementById(`team-name-${i}`);
+                    const name = nameEl && nameEl.value.trim() ? nameEl.value.trim() : `第 ${i + 1} 組`;
+                    teams.push({ id: i, name: name, score: 0 });
+                }
             }
 
             defaultDuration = parseInt(document.getElementById('timer-duration-select').value) || 30;
@@ -1314,7 +1261,20 @@
             currentQIndex = 0;
             activeTeamIndex = 0;
 
-            // 切換畫面
+            const turnPrefix = document.getElementById('turn-label-prefix');
+            const turnVi = document.getElementById('turn-label-vi');
+            const hintText = document.getElementById('scoreboard-hint-text');
+
+            if (gameMode === 'solo') {
+                turnPrefix.textContent = '🧑 玩家：';
+                turnVi.textContent = '(Người chơi)';
+                hintText.textContent = '🏆 個人積分面板（可使用 +10 / -5 手動調整分數）';
+            } else {
+                turnPrefix.textContent = '⚔️ 輪到：';
+                turnVi.textContent = '(Lượt đội)';
+                hintText.textContent = '🏆 隊伍積分榜（點擊隊伍切換當前答題組，按鈕可隨時加減分）';
+            }
+
             document.getElementById('setup-screen').classList.add('hidden');
             document.getElementById('leaderboard-screen').classList.add('hidden');
             document.getElementById('game-screen').classList.remove('hidden');
@@ -1356,35 +1316,28 @@
             isAnswered = false;
             const q = filteredQuestions[index];
 
-            // 更新題號
             document.getElementById('q-current').textContent = index + 1;
             document.getElementById('q-total').textContent = filteredQuestions.length;
 
-            // 依照題型套用像素顏色主題 (皇家藍 vs 夕陽橘)
             const badge = document.getElementById('q-category-badge');
             const card = document.getElementById('question-card');
             badge.textContent = q.categoryLabel;
 
             if (q.type === 'grammar2') {
-                // 結構二：夕陽橘
                 badge.className = 'bg-coral-500 text-white font-black px-3 py-1 rounded-lg text-xs sm:text-sm border-2 border-[#1E1B18] shadow-sm';
                 card.className = 'md:col-span-7 pixel-box border-t-8 border-t-coral-500 p-4 sm:p-5 flex flex-col justify-between relative animate-pop';
             } else {
-                // 結構一與生詞：皇家藍
                 badge.className = 'bg-cobalt-600 text-white font-black px-3 py-1 rounded-lg text-xs sm:text-sm border-2 border-[#1E1B18] shadow-sm';
                 card.className = 'md:col-span-7 pixel-box border-t-8 border-t-cobalt-600 p-4 sm:p-5 flex flex-col justify-between relative animate-pop';
             }
 
-            // 填入題目文字
-            document.getElementById('q-pinyin').textContent = q.pinyin;
             document.getElementById('q-sentence').textContent = q.sentence;
+            document.getElementById('q-pinyin').textContent = q.pinyin;
             document.getElementById('q-vietnamese').textContent = q.vietnamese;
 
-            // 隱藏回饋區，顯示直接公佈按鈕
             document.getElementById('feedback-box').classList.add('hidden');
             document.getElementById('teacher-reveal-bar').classList.remove('hidden');
 
-            // 洗牌選項位置，增加競賽趣味
             const shuffledOptions = [...q.options].sort(() => Math.random() - 0.5);
             const optionsGrid = document.getElementById('options-grid');
             optionsGrid.innerHTML = '';
@@ -1394,16 +1347,15 @@
 
             shuffledOptions.forEach((opt, idx) => {
                 const btn = document.createElement('button');
-                btn.className = `btn-pixel ${optColorClasses[idx]} p-3 sm:p-4 flex flex-col items-center justify-center text-center min-h-[110px] sm:min-h-[140px] leading-none`;
+                btn.className = `btn-pixel ${optColorClasses[idx]} p-2.5 sm:p-4 flex flex-col items-center justify-center text-center min-h-[100px] sm:min-h-[135px] leading-none`;
                 btn.dataset.value = opt;
                 btn.onclick = () => handleOptionSelect(btn, opt);
 
-                // Phóng to cỡ chữ gấp 4 lần (tự động điều chỉnh nhẹ nếu từ có 4 chữ như 便利商店 để không tràn khung)
                 const wordSizeClass = opt.length >= 4
-                    ? 'text-3xl sm:text-4xl lg:text-5xl'
+                    ? 'text-2xl sm:text-3xl lg:text-4xl'
                     : opt.length === 3
-                    ? 'text-4xl sm:text-5xl lg:text-6xl'
-                    : 'text-5xl sm:text-6xl lg:text-7xl';
+                    ? 'text-3xl sm:text-4xl lg:text-5xl'
+                    : 'text-4xl sm:text-5xl lg:text-6xl';
 
                 const badgeColorClass = idx === 2
                     ? 'bg-[#1E1B18] text-amber-300'
@@ -1413,8 +1365,8 @@
                 const pinyinColorClass = idx === 2 ? 'text-slate-900/75' : 'text-white/75';
 
                 btn.innerHTML = `
-                    <span class="font-pixel text-xs sm:text-sm px-2.5 py-1 rounded-md mb-1.5 ${badgeColorClass}">${letters[idx]}</span>
-                    <span class="${wordSizeClass} font-black tracking-wider drop-shadow-[0_2px_0_rgba(0,0,0,0.25)]">${opt}</span>
+                    <span class="font-pixel text-[10px] sm:text-xs px-2 py-0.5 rounded-md mb-1.5 ${badgeColorClass}">${letters[idx]}</span>
+                    <span class="${wordSizeClass} font-black tracking-wider break-keep drop-shadow-[0_2px_0_rgba(0,0,0,0.25)]">${opt}</span>
                     ${optPinyin ? `<span class="font-vi text-xs sm:text-sm font-bold tracking-wide mt-1.5 ${pinyinColorClass}">${optPinyin}</span>` : ''}
                 `;
                 optionsGrid.appendChild(btn);
@@ -1447,7 +1399,6 @@
                 }
             });
 
-            // 更新分數與音效
             const feedbackTitle = document.getElementById('feedback-title');
             const feedbackIcon = document.getElementById('feedback-icon');
 
@@ -1468,7 +1419,6 @@
             renderScoreboard();
         }
 
-        // 教師直接公布答案（或時間到未作答）
         function revealAnswerDirectly(isTimeUp = false) {
             if (isAnswered) return;
             isAnswered = true;
@@ -1496,18 +1446,20 @@
         }
 
         function showFeedbackPanel(q) {
-            // 將句子中的括號替換為正確答案顯示
             document.getElementById('q-sentence').innerHTML = q.sentence.replace(
                 '（　　）',
                 `<span class="text-emerald-600 underline decoration-4 underline-offset-4 px-1">${q.answer}</span>`
             );
 
             document.getElementById('correct-answer-text').textContent = q.answer;
-            document.getElementById('feedback-explanation').textContent = q.explanation;
+            document.getElementById('feedback-explanation').innerHTML = `
+                <div class="text-amber-100">🇹🇼 ${q.explanation}</div>
+                <div class="font-vi text-cyan-300 font-bold border-t border-slate-700/80 pt-1">🇻🇳 ${q.explanationVi || ''}</div>
+            `;
 
             const nextBtn = document.getElementById('next-q-btn');
             if (currentQIndex >= filteredQuestions.length - 1) {
-                nextBtn.textContent = '查看排行榜 🏆';
+                nextBtn.textContent = gameMode === 'solo' ? '查看成績 🏆' : '查看排行榜 🏆';
             } else {
                 nextBtn.textContent = '下一題 ➔';
             }
@@ -1520,7 +1472,6 @@
             playSound('click');
             if (currentQIndex < filteredQuestions.length - 1) {
                 currentQIndex++;
-                // 自動輪替到下一組
                 activeTeamIndex = (activeTeamIndex + 1) % teams.length;
                 renderScoreboard();
                 loadQuestion(currentQIndex);
@@ -1530,7 +1481,7 @@
         }
 
         // ==========================================
-        // 倒數計時器功能 (支援暫停、繼續、重設)
+        // 倒數計時器功能
         // ==========================================
         function resetTimer(autoStart = true) {
             stopTimer();
@@ -1609,7 +1560,7 @@
         }
 
         function manualScoreAdjust(event, index, delta) {
-            event.stopPropagation(); // 避免觸發切換組別
+            event.stopPropagation();
             playSound('click');
             teams[index].score += delta;
             renderScoreboard();
@@ -1619,11 +1570,10 @@
             const container = document.getElementById('scoreboard-container');
             container.innerHTML = '';
 
-            // 根據組數動態調整網格欄數
-            if (teams.length <= 3) {
+            if (teams.length === 1) {
+                container.className = 'grid grid-cols-1 max-w-md mx-auto gap-2';
+            } else if (teams.length <= 3) {
                 container.className = 'grid grid-cols-3 gap-2';
-            } else if (teams.length === 4) {
-                container.className = 'grid grid-cols-2 sm:grid-cols-4 gap-2';
             } else {
                 container.className = 'grid grid-cols-2 sm:grid-cols-4 gap-2';
             }
@@ -1641,7 +1591,7 @@
                 card.innerHTML = `
                     <div class="min-w-0 pr-1">
                         <div class="flex items-center gap-1">
-                            ${isActive ? '<span class="text-xs">⚔️</span>' : ''}
+                            ${isActive ? `<span class="text-xs">${gameMode === 'solo' ? '🧑' : '⚔️'}</span>` : ''}
                             <span class="font-black text-xs sm:text-sm truncate ${isActive ? 'text-amber-200' : 'text-slate-200'}">${team.name}</span>
                         </div>
                         <div class="font-vi font-black text-base sm:text-xl leading-tight ${isActive ? 'text-white' : 'text-emerald-400'}">
@@ -1671,7 +1621,17 @@
             document.getElementById('game-screen').classList.add('hidden');
             document.getElementById('leaderboard-screen').classList.remove('hidden');
 
-            // 依分數由高到低排序
+            const mainTitle = document.getElementById('leaderboard-main-title');
+            const subTitle = document.getElementById('leaderboard-sub-title');
+
+            if (gameMode === 'solo') {
+                mainTitle.textContent = '挑戰最終成績結算';
+                subTitle.textContent = 'KẾT QUẢ THỬ THÁCH CÁ NHÂN';
+            } else {
+                mainTitle.textContent = '冒險最終排行榜';
+                subTitle.textContent = 'BẢNG XẾP HẠNG CHUNG CUỘC';
+            }
+
             const sortedTeams = [...teams].sort((a, b) => b.score - a.score);
             const listContainer = document.getElementById('leaderboard-list');
             listContainer.innerHTML = '';
@@ -1689,17 +1649,21 @@
                     ? 'bg-orange-100 border-orange-500'
                     : 'bg-white border-slate-400';
 
-                row.className = `flex items-center justify-between p-3.5 sm:p-4 rounded-xl border-3 ${bgClass} shadow-[3px_3px_0_#1E1B18]`;
+                const rankSubLabel = gameMode === 'solo'
+                    ? `Hoàn thành ${filteredQuestions.length} câu hỏi`
+                    : `Hạng ${rankIdx + 1}`;
+
+                row.className = `flex items-center justify-between p-3.5 sm:p-4 rounded-xl border-[3px] ${bgClass} shadow-[3px_3px_0_#1E1B18]`;
                 row.innerHTML = `
                     <div class="flex items-center gap-3 sm:gap-4">
                         <div class="w-10 h-10 rounded-lg border-2 border-[#1E1B18] flex items-center justify-center font-pixel text-sm sm:text-base ${
                             isTop3 ? 'bg-amber-300 text-slate-950' : 'bg-slate-200 text-slate-800'
                         }">
-                            ${isTop3 ? medals[rankIdx] : rankIdx + 1}
+                            ${gameMode === 'solo' ? '🏆' : (isTop3 ? medals[rankIdx] : rankIdx + 1)}
                         </div>
                         <div>
                             <div class="font-black text-base sm:text-xl text-slate-950">${team.name}</div>
-                            <div class="font-vi text-xs text-[#8B3A0E] font-extrabold">Hạng ${rankIdx + 1}</div>
+                            <div class="font-vi text-xs text-[#8B3A0E] font-extrabold">${rankSubLabel}</div>
                         </div>
                     </div>
                     <div class="text-right">
@@ -1711,9 +1675,6 @@
             });
         }
 
-        // ==========================================
-        // 彈出視窗開關
-        // ==========================================
         function toggleModal(id) {
             playSound('click');
             const el = document.getElementById(id);
